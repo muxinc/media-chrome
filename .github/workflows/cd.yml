@@ -92,9 +92,6 @@ jobs:
         run: echo ${{ steps.npm-version.outputs.current-version}}
 
   canary:
-    # The workflow_run `branches` filter matches the head branch name, so a fork
-    # PR from a branch called "main" passes it. Only publish CI runs that were
-    # pushes to main in this repository.
     if: >-
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'push' &&
